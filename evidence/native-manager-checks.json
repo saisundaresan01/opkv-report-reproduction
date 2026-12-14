@@ -1,0 +1,179 @@
+{
+  "source": "src/opkv_reproduction/native/pool.cpp",
+  "source_sha256": "4843345f3dab7eeffec60086ddc9fd5276490b50a1e5883b8f54b0b14fed5a2a",
+  "binary_sha256": "43bd3d3186a53de849564b29370daeb4223437f91e0965e7b5e823e8195ec23b",
+  "trace_sha256": "f0c75f488631d8e461d49bca5157a833b5031a18afb24f0958cd88609c59630b",
+  "scope": "CPU-only native planning/masking checks on a saved B8 trace; no GPU inference or new performance claim.",
+  "cases": [
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_fifo",
+      "aggregate": true,
+      "hot_reuse": true,
+      "full_prefetch": false,
+      "core_counters": [
+        85416,
+        22683,
+        18736,
+        881
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 856,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_fifo",
+      "aggregate": true,
+      "hot_reuse": true,
+      "full_prefetch": false,
+      "core_counters": [
+        242121,
+        23614,
+        18756,
+        0
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 256,
+      "global_cpu_pages": 256,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_fifo",
+      "aggregate": true,
+      "hot_reuse": true,
+      "full_prefetch": false,
+      "core_counters": [
+        198745,
+        148960,
+        35279,
+        0
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_lru",
+      "aggregate": true,
+      "hot_reuse": true,
+      "full_prefetch": false,
+      "core_counters": [
+        43056,
+        22155,
+        18617,
+        871
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_fifo",
+      "aggregate": false,
+      "hot_reuse": true,
+      "full_prefetch": false,
+      "core_counters": [
+        1084049,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_fifo",
+      "aggregate": true,
+      "hot_reuse": false,
+      "full_prefetch": false,
+      "core_counters": [
+        0,
+        23614,
+        18756,
+        1280
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_fifo",
+      "aggregate": true,
+      "hot_reuse": true,
+      "full_prefetch": true,
+      "core_counters": [
+        985478,
+        13767,
+        13153,
+        0
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_lru",
+      "aggregate": false,
+      "hot_reuse": true,
+      "full_prefetch": false,
+      "core_counters": [
+        1084049,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_lru",
+      "aggregate": true,
+      "hot_reuse": false,
+      "full_prefetch": false,
+      "core_counters": [
+        0,
+        23614,
+        18756,
+        1280
+      ]
+    },
+    {
+      "frames_compared": 30480,
+      "hot_pages": 2368,
+      "global_cpu_pages": 15360,
+      "threshold": 0.6,
+      "block_size": 16,
+      "policy": "global_lru",
+      "aggregate": true,
+      "hot_reuse": true,
+      "full_prefetch": true,
+      "core_counters": [
+        990808,
+        13767,
+        13153,
+        0
+      ]
+    }
+  ]
+}

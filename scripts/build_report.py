@@ -30,7 +30,9 @@ def main():
         (output / name).mkdir(parents=True, exist_ok=True)
     run("build_host_pack.py", output / "pack")
     env["OPKV_ARTIFACT_DIR"] = str(output / "mask")
+    mask_library = env.pop("OPKV_NATIVE_MASK_LIBRARY")
     run("build_native_mask.py")
+    env["OPKV_NATIVE_MASK_LIBRARY"] = mask_library
     manifest = json.loads(Path(env["OPKV_PROMPT_MANIFEST"]).read_text())
     manifest["requests"] = manifest["requests"][10:12]
     bootstrap = output / "bootstrap"

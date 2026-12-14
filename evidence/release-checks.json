@@ -44,7 +44,7 @@
   ],
   "native_sources_byte_identical": true,
   "cpu_tests": {
-    "passed": 373,
+    "passed": 374,
     "skipped": 2,
     "reason": "One Torch-dependent module and one native-pool test without a selected binary are skipped in the CPU environment."
   },
@@ -61,5 +61,7 @@
     "passed": 7,
     "device": "CPU, using Torch and the rebuilt native library",
     "includes": "randomized eviction/mask oracle, prefetch-threshold control, slot/reader lifetime checks"
-  }
+  },
+  "portable_build_order_test": "passed",
+  "native_differential_check": "evidence/native-manager-checks.json"
 }
