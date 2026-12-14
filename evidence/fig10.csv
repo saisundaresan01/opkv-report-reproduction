@@ -1,0 +1,13 @@
+facet,setting,tokens_per_second
+Block Size,baseline,50.75564764388757
+Block Size,page8,56.89458242366034
+Block Size,reference,55.58007599081469
+Block Size,page32,54.775053336387906
+Page Hit Ratio,rho50,55.14500499197811
+Page Hit Ratio,reference,55.58007599081469
+Page Hit Ratio,rho70,55.31163130512203
+Page Hit Ratio,rho80,53.75097008939059
+KV Budget,missing,
+KV Budget,budget15,49.88360836689491
+KV Budget,budget20,54.370830745867124
+KV Budget,reference,55.58007599081469

@@ -1,0 +1,105 @@
+--- a/attention_kernels.cuh
++++ b/attention_kernels.cuh
+@@ -86,7 +86,7 @@
+ template <typename scalar_t, typename cache_t, int HEAD_SIZE, int BLOCK_SIZE,
+           int NUM_THREADS, vllm::Fp8KVCacheDataType KV_DTYPE,
+           bool IS_BLOCK_SPARSE,
+-          int PARTITION_SIZE = 0>  // Zero means no partitioning.
++          int PARTITION_SIZE = 0, bool HAS_CURRENT = false>  // Zero means no partitioning.
+ __device__ void paged_attention_kernel(
+     float* __restrict__ exp_sums,  // [num_seqs, num_heads, max_num_partitions]
+     float* __restrict__ max_logits,  // [num_seqs, num_heads,
+@@ -107,12 +107,17 @@
+     const int q_stride, const int kv_block_stride, const int kv_head_stride,
+     const float* k_scale, const float* v_scale, const int tp_rank,
+     const int blocksparse_local_blocks, const int blocksparse_vert_stride,
+-    const int blocksparse_block_size, const int blocksparse_head_sliding_step) {
++    const int blocksparse_block_size, const int blocksparse_head_sliding_step,
++    const bool* __restrict__ slot_mask = nullptr,
++    const scalar_t* __restrict__ current_k = nullptr,
++    const scalar_t* __restrict__ current_v = nullptr, const int current_stride = 0) {
+   const int seq_idx = blockIdx.y;
+   const int partition_idx = blockIdx.z;
+   const int max_num_partitions = gridDim.z;
+   constexpr bool USE_PARTITIONING = PARTITION_SIZE > 0;
+-  const int seq_len = seq_lens[seq_idx];
++  const int row_width = max_num_blocks_per_seq * BLOCK_SIZE;
++  const int seq_len = seq_lens ? seq_lens[seq_idx] : row_width;
++  const bool* valid = slot_mask ? slot_mask + seq_idx * row_width : nullptr;
+   if (USE_PARTITIONING && partition_idx * PARTITION_SIZE >= seq_len) {
+     // No work to do. Terminate the thread block.
+     return;
+@@ -199,6 +204,18 @@
+   // Each thread group fetches x elements from the key at a time.
+   constexpr int x = 16 / sizeof(cache_t);
+   float qk_max = -FLT_MAX;
++  float current_logit = 0.f;
++  const int current_base = seq_idx * current_stride + head_idx * HEAD_SIZE;
++  if constexpr (HAS_CURRENT) {
++    static_assert(PARTITION_SIZE == 0, "direct current K/V uses the v1 reduction");
++    float part = 0.f;
++    for (int d = thread_idx; d < HEAD_SIZE; d += NUM_THREADS) {
++      part += to_float(q_ptr[d]) * to_float(current_k[current_base + d]);
++    }
++    current_logit = block_sum<NUM_WARPS>(red_smem, part) * scale;
++    qk_max = current_logit;
++    __syncthreads();
++  }
+
+   // Iterate over the key blocks.
+   // Each warp fetches a block of keys for each iteration.
+@@ -299,8 +316,9 @@
+       if (thread_group_offset == 0) {
+         // Store the partial reductions to shared memory.
+         // NOTE(woosuk): It is required to zero out the masked logits.
+-        const bool mask = token_idx >= seq_len;
+-        logits[token_idx - start_token_idx] = mask ? 0.f : qk;
++        const bool excluded = valid && !valid[token_idx];
++        const bool mask = token_idx >= seq_len || excluded;
++        logits[token_idx - start_token_idx] = excluded ? -FLT_MAX : (mask ? 0.f : qk);
+         // Update the max value.
+         qk_max = mask ? qk_max : fmaxf(qk_max, qk);
+       }
+@@ -337,6 +355,12 @@
+     exp_sum += val;
+   }
+   exp_sum = block_sum<NUM_WARPS>(&red_smem[NUM_WARPS], exp_sum);
++
++  float current_exp = 0.f;
++  if constexpr (HAS_CURRENT) {
++    current_exp = __expf(current_logit - qk_max);
++    exp_sum += current_exp;
++  }
+
+   // Compute softmax.
+   const float inv_sum = __fdividef(1.f, exp_sum + 1e-6f);
+@@ -417,7 +441,7 @@
+           v_vec = fp8::scaled_convert<V_vec, V_quant_vec, KV_DTYPE>(v_quant_vec,
+                                                                     *v_scale);
+         }
+-        if (block_idx == num_seq_blocks - 1) {
++        if (valid || block_idx == num_seq_blocks - 1) {
+           // NOTE(woosuk): When v_vec contains the tokens that are out of the
+           // context, we should explicitly zero out the values since they may
+           // contain NaNs. See
+@@ -425,7 +449,9 @@
+           scalar_t* v_vec_ptr = reinterpret_cast<scalar_t*>(&v_vec);
+ #pragma unroll
+           for (int j = 0; j < V_VEC_SIZE; j++) {
+-            v_vec_ptr[j] = token_idx + j < seq_len ? v_vec_ptr[j] : zero_value;
++            const int token = token_idx + j;
++            v_vec_ptr[j] = token < seq_len && (!valid || valid[token])
++                               ? v_vec_ptr[j] : zero_value;
+           }
+         }
+         accs[i] += dot(logits_vec, v_vec);
+@@ -489,6 +515,9 @@
+     for (int i = 0; i < NUM_ROWS_PER_THREAD; i++) {
+       const int row_idx = lane / NUM_V_VECS_PER_ROW + i * NUM_ROWS_PER_ITER;
+       if (row_idx < HEAD_SIZE && lane % NUM_V_VECS_PER_ROW == 0) {
++        if constexpr (HAS_CURRENT) {
++          accs[i] += current_exp * inv_sum * to_float(current_v[current_base + row_idx]);
++        }
+         from_float(*(out_ptr + row_idx), accs[i]);
+       }
+     }

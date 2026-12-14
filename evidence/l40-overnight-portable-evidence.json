@@ -1,0 +1,10 @@
+{
+  "created": 1796674367.2010999,
+  "passed_jobs": 233,
+  "planned_jobs": 233,
+  "archive": "docs/validation/l40-overnight-portable-evidence.json.gz",
+  "bytes": 2591902,
+  "sha256": "8712612783bf02d0f5b45fec91f8198af811efeb6672eb9ba62c87e62afdf4eb",
+  "all_artifact_hashes_verified": true,
+  "scope": "Final complete campaign"
+}

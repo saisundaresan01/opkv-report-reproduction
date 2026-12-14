@@ -1,0 +1,13 @@
+{
+  "prompts": 50,
+  "predictions_per_prompt": 127,
+  "std_definition": "sample SD across prompt-level metrics (ddof=1)",
+  "top_token_agreement_percent": {
+    "mean": 99.46456692913387,
+    "sd": 0.5831937636362508
+  },
+  "logit_mae": {
+    "mean": 0.015320416099425024,
+    "sd": 0.006717593730023547
+  }
+}

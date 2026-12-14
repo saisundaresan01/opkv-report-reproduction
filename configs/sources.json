@@ -1,0 +1,19 @@
+{
+  "vllm": {
+    "url": "https://github.com/vllm-project/vllm.git",
+    "revision": "0408efc6d0c17fba17b2be38d0d0f02e96d2bf9d"
+  },
+  "infinigen": {
+    "url": "https://github.com/snu-comparch/InfiniGen.git",
+    "revision": "3754f52d131c30ab7a310e3c4cf356e8e3326ac3"
+  },
+  "models": {
+    "facebook/opt-125m": "27dcfa74d334bc871f3234de431e71c6eeba5dd6",
+    "facebook/opt-6.7b": "a45aa65bbeb77c1558bc99bedc6779195462dab0"
+  },
+  "dataset": {
+    "repo": "anon8231489123/ShareGPT_Vicuna_unfiltered",
+    "revision": "192ab2185289094fc556ec8ce5ce1e8e587154ca",
+    "file": "ShareGPT_V3_unfiltered_cleaned_split.json"
+  }
+}

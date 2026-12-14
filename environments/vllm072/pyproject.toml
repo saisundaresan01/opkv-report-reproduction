@@ -1,0 +1,13 @@
+[project]
+name = "opkv-vllm072-runtime"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "vllm==0.7.2",
+  "torch==2.5.1",
+  "transformers==4.48.2",
+  "tokenizers==0.21.0",
+  "numpy==1.26.4",
+  "huggingface-hub==0.28.1",
+  "setuptools==75.8.0",
+]
