@@ -1,4 +1,4 @@
-"""Freeze a reproducible ShareGPT prompt sample; see docs/workload.md."""
+"""Prepare the pinned ShareGPT workload described in docs/methods.md."""
 
 import hashlib
 import argparse

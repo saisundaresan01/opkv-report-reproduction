@@ -1,4 +1,4 @@
-"""Optional stage labels for short diagnostic Torch profiler captures."""
+"""Recall-stage timing annotations."""
 
 from contextlib import contextmanager
 from functools import wraps

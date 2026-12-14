@@ -1,4 +1,4 @@
-"""One-layer lookahead for fixed-cohort eager OPT, with a demand-time control."""
+"""Next-layer KV recall for eager OPT with fixed request batches."""
 
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
@@ -80,7 +80,7 @@ class HistoryRecall:
     def install(self):
         self.canonical.capture_current = True
         if self.executor is not None and not self.join_at_attention:
-            # The FFN can issue while host planning and packing run. Join before
+            # The FFN can run during page retrieval and aggregation. Join before
             # the target projection appends to any of the worker's CPU stores.
             for layer in self.plugin.layers[2:]:
                 self.handles.append(

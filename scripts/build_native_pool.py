@@ -1,4 +1,4 @@
-"""Build the fixed-cohort native pool and validate against independent replay."""
+"""Build the native page manager and check it against trace replay."""
 
 import argparse
 import gzip

@@ -1,4 +1,4 @@
-"""Strict slot masks in a private vLLM 0.7.2 PagedAttention v1 FP16 build."""
+"""Masked PagedAttention for vLLM 0.7.2."""
 
 from functools import lru_cache
 import hashlib

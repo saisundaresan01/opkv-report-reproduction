@@ -1,4 +1,4 @@
-"""Build a private masked vLLM v1 specialization without changing the wheel."""
+"""Build masked PagedAttention against the pinned vLLM sources."""
 
 import hashlib
 import json

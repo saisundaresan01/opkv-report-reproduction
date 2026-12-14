@@ -1,4 +1,4 @@
-"""Development InfiniGen rehearsal plugin for stock vLLM OPT."""
+"""InfiniGen token selection for OPT in vLLM."""
 
 import hashlib
 import importlib.util
@@ -13,7 +13,7 @@ from .skew import rank_query_key
 
 
 def stock_fixed_head_indices(hidden, weight, keys, heads, count):
-    """Use stock's head-wise top-k with an explicitly matched count."""
+    """Use upstream per-head top-k with the matched recall count."""
     batch = hidden.shape[0]
     query = torch.nn.functional.linear(hidden, weight)
     query = query.view(batch, 1, heads, -1).permute(0, 2, 1, 3)

@@ -1,4 +1,4 @@
-"""Freeze the official Figure 16(b) PG-19 warmup token IDs for local pilots."""
+"""Prepare the upstream InfiniGen PG-19 calibration tokens."""
 
 import hashlib
 import json

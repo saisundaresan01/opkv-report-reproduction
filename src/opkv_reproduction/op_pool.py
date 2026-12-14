@@ -1,4 +1,4 @@
-"""Physical global FIFO hot-page pool over canonical CPU KV."""
+"""KV aggregation and reuse in the GPU hot-page pool."""
 
 from collections import OrderedDict
 from contextlib import contextmanager

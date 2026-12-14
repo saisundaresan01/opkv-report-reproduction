@@ -1,4 +1,4 @@
-"""Prepare or explicitly run a finite, resumable 50-prompt L40 campaign."""
+"""Prepare or run the finite 50-prompt L40 experiments."""
 
 import argparse
 from collections import Counter
@@ -45,7 +45,7 @@ def write(path, value):
 
 
 def cohorts(count, batch, balanced=False):
-    """Prioritize prompts outside the original ten; keep every batch distinct."""
+    """Cover all prompts without within-batch duplicates."""
     if not 1 <= batch <= count:
         raise ValueError("batch must fit the unique prompt count")
     order = list(range(10, count)) + list(range(min(10, count)))
@@ -275,8 +275,7 @@ def prepare(output, balanced=False, smoke=False):
             "10% feasibility changed; review rather than silently omitting it"
         )
     if smoke:
-        # Exercise every branch on a new B8 cohort, including all sensitivity
-        # settings. This is a runner gate, never a performance result.
+        # Check each variant on a short B8 run before the full campaign.
         jobs = [j for j in jobs if j["cohort"] == "b8-c00"]
         for job in jobs:
             job["environment"] = dict(

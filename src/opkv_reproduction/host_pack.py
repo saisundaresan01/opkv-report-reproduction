@@ -1,4 +1,4 @@
-"""Optional FP16 CPU gather into the two paged KV planes."""
+"""Native CPU aggregation into the vLLM K/V page layout."""
 
 import ctypes
 from functools import lru_cache

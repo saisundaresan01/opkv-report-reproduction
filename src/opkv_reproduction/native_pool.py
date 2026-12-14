@@ -1,4 +1,4 @@
-"""Opt-in native metadata engine for fixed-cohort batched FIFO/LRU recall."""
+"""Native page retrieval and eviction for fixed request batches."""
 
 from contextlib import contextmanager
 import hashlib

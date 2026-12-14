@@ -1,0 +1,30 @@
+{
+  "base_commit": "1dafdc03c9267e49d38817fcb26cc54d27942e17",
+  "scope": "Documentation, comments and docstrings aligned with the final report. No new GPU measurements.",
+  "python_logic": {
+    "status": "unchanged",
+    "files_checked": 82,
+    "comparison": "Python ASTs excluding docstrings"
+  },
+  "preserved_inputs": {
+    "files_checked": 34,
+    "configurations_and_locks": "byte-identical",
+    "original_evidence_and_figures": "byte-identical",
+    "native_sources": "byte-identical"
+  },
+  "cpu_tests": {
+    "passed": 374,
+    "skipped": 2,
+    "scope": "CPU environment; optional Torch/native-library checks remain skipped"
+  },
+  "ruff_check": "passed",
+  "ruff_format_check": "passed",
+  "saved_metric_reconstruction": "passed for throughput, ablations, sensitivity and profiles; pooled page hits recomputed",
+  "b8_tokens_per_second": {
+    "cpu": 50.75564764388757,
+    "opkv": 55.58007599081469
+  },
+  "pooled_b8_page_hits": 0.6427884316183465,
+  "local_document_links": "passed",
+  "gpu_inference": "not rerun"
+}

@@ -1,4 +1,4 @@
-"""Scoped decode integration for stock vLLM 0.7.2, V0/XFormers/MHA."""
+"""PagedAttention integration for eager OPT on vLLM 0.7.2."""
 
 from contextlib import contextmanager
 from functools import wraps

@@ -1,4 +1,4 @@
-"""Map one paired Kineto capture to four nonadditive recall components."""
+"""Summarize selection, page retrieval, block movement and aggregation."""
 
 import argparse
 import gzip

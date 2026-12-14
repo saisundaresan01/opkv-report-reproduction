@@ -1,4 +1,4 @@
-"""Compile the optional CPU packer and verify every output bit against tensor layouts."""
+"""Build and verify native CPU KV aggregation."""
 
 import argparse
 import hashlib

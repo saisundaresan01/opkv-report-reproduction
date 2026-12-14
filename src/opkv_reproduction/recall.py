@@ -1,4 +1,4 @@
-"""CPU oracle for Algorithm 1 and residual object aggregation (OPKV §3.3)."""
+"""Reference page retrieval and aggregation from OPKV §3.3."""
 
 from dataclasses import dataclass
 from math import ceil
@@ -38,7 +38,7 @@ def plan_recall(
     threshold_ratio: float = 0.6,
     strict_selection: bool = True,
 ) -> RecallPlan:
-    """Reuse qualifying OP pages, then pack uncovered tokens into new pages.
+    """Reuse qualifying OP pages, then aggregate the uncovered tokens.
 
     GPU pages precede CPU pages; input order breaks ties within a tier. A page
     must cover ceil(ratio * block_size) *remaining* selected tokens. Strict mode

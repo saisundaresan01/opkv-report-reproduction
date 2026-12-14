@@ -1,4 +1,4 @@
-"""Capture canonical CPU KV from actual OPT projections during prefill/decode."""
+"""Store CPU KV history from OPT projections during prefill and decode."""
 
 from contextlib import nullcontext
 
